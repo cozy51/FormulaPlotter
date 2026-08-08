@@ -190,6 +190,25 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("el('rect'", script)
         self.assertIn("< x <", script)
 
+    def test_pretty_formula_display_preserves_text_input(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn('class="formula"', html)
+        self.assertIn('class="pretty-formula"', html)
+        self.assertIn("formatFormula", script)
+        self.assertIn("updatePrettyFormula", script)
+        self.assertIn("<sup>$1</sup>", script)
+        self.assertIn("'π'", script)
+        self.assertIn("math-function", script)
+        self.assertIn("math-root", script)
+        self.assertIn("math-fraction", script)
+        self.assertIn("radicand", styles)
+        self.assertIn("formula.focus()", script)
+        self.assertIn(".expression .formula{display:none}", styles)
+        self.assertIn(".expression.editing .formula{display:block}", styles)
+        self.assertIn("Cambria Math", styles)
+
     def test_dialog_readability_styles_are_present(self):
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn("#intersectionDialog .form{gap:20px}", styles)
