@@ -209,6 +209,14 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn(".expression.editing .formula{display:block}", styles)
         self.assertIn("Cambria Math", styles)
 
+    def test_normal_distribution_unary_power_and_rail_readability(self):
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn("'-($1**$2)'", script)
+        self.assertIn("exp(-x^2/2)/sqrt(2*pi)", (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(".rail small{font-size:12px", styles)
+        self.assertIn("font-weight:600", styles)
+
     def test_dialog_readability_styles_are_present(self):
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn("#intersectionDialog .form{gap:20px}", styles)
