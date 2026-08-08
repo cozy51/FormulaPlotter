@@ -12,6 +12,8 @@ class StaticAppTests(unittest.TestCase):
 
     def test_page_links_local_assets(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Formula Plotter", html)
+        self.assertNotIn("Formula Graph", html)
         self.assertIn('href="styles.css"', html)
         self.assertIn('src="app.js"', html)
         self.assertNotIn('<script src="http', html)
@@ -19,8 +21,16 @@ class StaticAppTests(unittest.TestCase):
 
     def test_core_graph_features_are_present(self):
         script = (ROOT / "app.js").read_text(encoding="utf-8")
-        for feature in ("drawFunction", "drawImplicit", "localStorage", "exportGraph"):
+        for feature in ("drawFunction", "drawImplicit", "findIntersections",
+                        "drawIntersections", "localStorage", "exportGraph"):
             self.assertIn(feature, script)
+
+    def test_intersection_controls_are_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="intersectionBtn"', html)
+        self.assertIn('id="intersectionA"', html)
+        self.assertIn('id="intersectionB"', html)
+        self.assertIn('id="showCoordinates"', html)
 
 
 if __name__ == "__main__":
