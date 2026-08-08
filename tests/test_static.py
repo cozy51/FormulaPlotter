@@ -24,7 +24,8 @@ class StaticAppTests(unittest.TestCase):
         for feature in ("drawFunction", "drawImplicit", "findIntersections",
                         "findExplicitIntersections", "drawIntersections",
                         "updateStatusDot", "openObjectDialog", "eventPosition",
-                        "localStorage", "exportGraph"):
+                        "copyCoordinates", "MOVABLE_POINT_COLOR",
+                        "FIXED_POINT_COLOR", "localStorage", "exportGraph"):
             self.assertIn(feature, script)
 
     def test_intersection_controls_are_present(self):
@@ -38,6 +39,7 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("refreshIntersectionList", script)
         self.assertIn("data-delete-intersection", script)
         self.assertIn("hiddenPoints", script)
+        self.assertIn("data-copy-x", script)
 
     def test_point_and_annotation_management_controls_are_present(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -49,11 +51,18 @@ class StaticAppTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         script = (ROOT / "app.js").read_text(encoding="utf-8")
         for control in ("editPointDialog", "editPointX", "editPointY",
-                        "editPointLabel", "saveEditedPoint", "deleteEditedPoint"):
+                        "editPointLabel", "copyEditedPoint", "saveEditedPoint",
+                        "deleteEditedPoint"):
             self.assertIn(f'id="{control}"', html)
         self.assertIn("openPointEditor", script)
         self.assertIn("openPointEditor(completed.index)", script)
         self.assertNotIn("'dblclick'", script)
+
+    def test_dialog_readability_styles_are_present(self):
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn("#intersectionDialog .form{gap:20px}", styles)
+        self.assertIn(".form label>select", styles)
+        self.assertIn("font-size:16px", styles)
 
 
 if __name__ == "__main__":
