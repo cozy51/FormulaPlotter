@@ -33,12 +33,26 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn('id="intersectionA"', html)
         self.assertIn('id="intersectionB"', html)
         self.assertIn('id="showCoordinates"', html)
+        self.assertIn('id="intersectionList"', html)
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn("refreshIntersectionList", script)
+        self.assertIn("data-delete-intersection", script)
+        self.assertIn("hiddenPoints", script)
 
     def test_point_and_annotation_management_controls_are_present(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         for control in ("objectX", "objectY", "pickPosition", "createObject",
                         "objectList", "clearObjects"):
             self.assertIn(f'id="{control}"', html)
+
+    def test_point_double_click_editor_is_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        for control in ("editPointDialog", "editPointX", "editPointY",
+                        "editPointLabel", "saveEditedPoint", "deleteEditedPoint"):
+            self.assertIn(f'id="{control}"', html)
+        self.assertIn("openPointEditor", script)
+        self.assertIn("'dblclick'", script)
 
 
 if __name__ == "__main__":
