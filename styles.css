@@ -16,3 +16,6 @@ dialog{width:min(470px,92vw);padding:24px 26px;font-size:16px;line-height:1.55}d
 
 .formula-object>span:first-child{display:grid;gap:4px;min-width:0}.formula-object small{display:block;font-family:Arial,"Yu Gothic UI",sans-serif;font-size:12px;line-height:1.35;color:#6b7280}.formula-object .item-actions{align-self:center}
 .tangent-contact{pointer-events:none}
+.example-table th:first-child{width:52px;text-align:center}.example-table th:nth-child(2){width:24%}.example-table th:nth-child(3){width:36%}.example-table .example-number{text-align:center;color:#6b7280;font-variant-numeric:tabular-nums;font-weight:600}
+
+#fillDialog{width:min(520px,92vw)}#fillDialog input[type=color]{display:block;width:100%;height:42px;margin-top:8px;border:1px solid #b9bec8;border-radius:6px}#fillDialog input[type=range]{display:block;width:100%;margin-top:18px}.fill-swatch{display:inline-block;width:18px;height:18px;border-radius:4px;margin-right:8px;vertical-align:-4px;border:1px solid #0002}.inequality-fill{pointer-events:none}

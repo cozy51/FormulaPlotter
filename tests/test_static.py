@@ -146,6 +146,23 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("contact:`接点", script)
         self.assertIn(".tangent-contact", styles)
 
+    def test_inequality_fill_controls_are_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        for control in ("fillBtn", "fillDialog", "fillMode", "fillGraph1",
+                        "fillGraph2", "fillColor", "fillOpacity", "createFill",
+                        "fillList", "clearFills"):
+            self.assertIn(f'id="{control}"', html)
+        for feature in ("fillSegments", "drawFills", "fillAttribute",
+                        "refreshFillList", "openFillDialog", "state.fills"):
+            self.assertIn(feature, script)
+        self.assertIn("y ≦ 関数1", html)
+        self.assertIn("関数1 ≦ y ≦ 関数2", html)
+        self.assertIn("class:'inequality-fill'", script)
+        self.assertIn("a<=c", script)
+        self.assertIn(".inequality-fill", styles)
+
     def test_dialog_readability_styles_are_present(self):
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn("#intersectionDialog .form{gap:20px}", styles)
@@ -183,6 +200,10 @@ class StaticAppTests(unittest.TestCase):
         script = (ROOT / "app.js").read_text(encoding="utf-8")
         self.assertIn('id="formulaHelp"', html)
         self.assertIn('id="formulaHelpDialog"', html)
+        self.assertIn("<th>No.</th>", html)
+        self.assertEqual(html.count('class="example-number"'), 18)
+        self.assertIn('>1</td><td>定数関数・水平線', html)
+        self.assertIn('>18</td><td>円周率・自然対数の底', html)
         for graph_type in ("定数関数・水平線", "一次関数", "二次関数", "多項式",
                            "正弦関数", "余弦関数", "正接関数", "指数関数",
                            "対数関数", "平方根", "絶対値", "分数・有理関数",
