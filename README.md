@@ -1,112 +1,93 @@
-# Formula Canvas — ブラウザ版 数式グラフ作成
+# Formula Graph
 
-数式から、技術資料や説明資料に使える高品質な2次元グラフを作るローカルWebアプリです。Pythonでサーバーを起動すると既定ブラウザが自動で開きます。作成データは外部サービスへ送信されず、自分のPC内で処理されます。
+GeoGebraの関数グラフ画面を参考にした、数式を入力するとすぐ描画できる**完全な静的Webアプリ**です。
 
-## 主な機能
+Python、Docker、Node.js、データベース、Webサーバーは実行時に必要ありません。`index.html`、`styles.css`、`app.js`の3ファイルだけで動作し、数式やプロジェクトは外部サーバーへ送信されません。
 
-- 複数関数の表示、色、線種、太さ、凡例名
-- 一次・二次・多項式、三角、指数、対数、平方根、絶対値、分数
-- `x^2+y^2=25`などの円、`x^2/9+y^2/4=1`などの楕円
-- X/Y表示範囲、軸ごとの自動調整、1:1表示、原点を通る座標軸
-- タイトル、軸ラベル、文字サイズ、主・補助グリッド、凡例、背景
-- 水平線、垂直線、点、矢印注釈、X/Y領域塗りつぶし
-- 標準、技術資料、数学、モノクロのプリセット
-- ベクターPDF、PNG（150/300/600 dpi）、SVG出力
-- JSONプロジェクトのブラウザへの保存・再読込
-- 入力変更後の自動更新と分かりやすいエラー表示
+## すぐに使う
 
-## 動作環境
+1. リポジトリをZIPでダウンロードして展開します。
+2. `index.html`をMicrosoft Edge、Google Chrome、Firefox、Safariのいずれかで開きます。
+3. 左側の入力欄へ`x^2`や`sin(x)`を入力します。
 
-- Python 3.10以上（3.11または3.12推奨）
-- 最新版のMicrosoft Edge、Google Chrome、Firefox、Safari
-- Flask、Matplotlib、SymPy、NumPy
+ターミナル、仮想環境、`pip install`は不要です。
 
-## インストールと起動
+## Webサイトとして無料公開する
 
-### Windows PowerShell
+GitHub PagesならDockerやサーバー契約なしで公開できます。
 
-```powershell
-cd C:\path\to\2026-08_FormulaPlotter
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python main.py
-```
+1. ファイルをGitHubリポジトリの既定ブランチへpushします。
+2. GitHubのリポジトリ画面で **Settings → Pages** を開きます。
+3. **Deploy from a branch** を選び、既定ブランチの`/(root)`を指定します。
+4. 表示された公開URLを共有します。
 
-ブラウザが自動で開かない場合は、表示された `http://127.0.0.1:8765` をブラウザで開いてください。PowerShellの実行ポリシーで仮想環境を有効化できない場合は直接実行できます。
+公開後も利用者はURLへアクセスするだけです。計算、描画、画像生成、プロジェクト保存はすべてブラウザ内で行われます。
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
-```
+## 操作方法
 
-### macOS / Linux
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py
-```
-
-自動でブラウザを開かない場合や、ポートを変える場合：
-
-```bash
-python main.py --no-browser --port 9000
-```
-
-終了するときは、起動したターミナルで `Ctrl+C` を押します。LANへの公開が必要な場合のみ `--host 0.0.0.0` を指定してください。
-
-## 基本的な使い方
-
-1. **数式**で式を入力します。`＋`で複数の式を追加できます。
-2. カラーピッカー、線種、太さ、凡例名で見た目を調整します。
-3. **軸**と**表示**で範囲、ラベル、グリッド、プリセットなどを選びます。
-4. 自動更新がONなら変更後に描画されます。OFFでは「グラフを更新」を押します。
-5. **追加**で基準線、点、注釈、塗りつぶし領域を登録します。
-6. **出力**でPDF、PNGまたはSVGを保存します。GUI部分は出力されません。
-7. 上部の「保存」でJSONプロジェクトをダウンロードし、「プロジェクトを開く」で再読込します。
+- **数式を追加**：数式パネル上部の`＋`を押します。
+- **表示切替**：式の左にある色付きの丸を押します。
+- **スタイル変更**：各式の`⋮`から色、実線／破線／点線、凡例名を変更します。
+- **移動**：グラフをドラッグします。
+- **拡大縮小**：マウスホイール、または右下の`＋`と`−`を使います。
+- **初期表示**：右下のホームボタンを押します。
+- **点・注釈**：左端の「点」「注釈」ボタンから座標を指定します。
+- **設定**：補助グリッド、背景色、タイトル、軸ラベルを変更します。
+- **自動保存**：編集中の内容はブラウザのLocal Storageへ自動保存されます。
+- **プロジェクト保存**：上部の「保存」でJSONをダウンロードし、「開く」で復元します。
 
 ## 数式入力例
 
 | 種類 | 入力例 |
 |---|---|
-| 一次・二次・多項式 | `2*x+3`, `x^2`, `x^3-2*x` |
+| 一次関数 | `2*x+3` |
+| 二次・多項式 | `x^2`, `x^3-2*x` |
 | 三角関数 | `sin(x)`, `cos(x)`, `tan(x)` |
 | 指数・対数 | `exp(-x)`, `log(x)`, `ln(x)` |
 | 平方根・絶対値 | `sqrt(x)`, `abs(x)` |
 | 分数 | `1/(x^2+1)` |
+| 垂直線 | `x=3` |
 | 円 | `x^2+y^2=25` |
 | 楕円 | `x^2/9+y^2/4=1` |
 
-入力欄では先頭の`y =`が画面に表示されるため、通常の関数は右辺だけ入力できます。`^`と`**`の両方が累乗として使え、`2x`のような暗黙の乗算にも対応します。
+通常の関数は`y=`を省略できます。累乗は`^`で入力します。円や楕円などの陰関数はブラウザ内の等値線アルゴリズムで描画します。
+
+## 書き出し
+
+- **SVG**：ベクター形式で保存します。資料へ貼ったあとも拡大で荒れません。
+- **PNG**：画面表示の2倍の解像度で保存します。
+- **PDF**：ブラウザの印刷画面を開きます。プリンターとして「PDFに保存」を選びます。印刷時は操作パネルを隠し、グラフだけを出力します。
 
 ## ファイル構成
 
 ```text
-main.py                              Webサーバーの起動
-formula_plotter/web.py               Flask画面・描画/出力API
-formula_plotter/templates/index.html ブラウザ画面
-formula_plotter/static/app.css        レスポンシブなUIデザイン
-formula_plotter/static/app.js         画面操作・自動描画・保存
-formula_plotter/models.py             プロジェクトデータモデル
-formula_plotter/parser.py             SymPy数式解析
-formula_plotter/renderer.py           Matplotlib描画
-formula_plotter/exporter.py           再利用可能なファイル出力処理
-formula_plotter/persistence.py        再利用可能なJSON保存処理
-tests/test_core.py                    コア機能テスト
-tests/test_web.py                     Web APIテスト
+index.html           画面構造
+styles.css           GeoGebra風レイアウトと印刷・モバイル表示
+app.js               数式処理、SVG描画、パン・ズーム、保存・出力
+.nojekyll             GitHub Pages向け設定
+tests/test_static.py  外部ライブラリ不要の構成チェック
 ```
+
+## 技術的な構成
+
+- HTML5 / CSS / Vanilla JavaScriptのみ
+- グラフはSVGで描画
+- 通常関数は適応的な線分分割、陰関数はMarching Squares方式
+- 外部CDNやJavaScriptライブラリへの依存なし
+- プロジェクトはJSONとLocal Storageで保存
 
 ## 現在の制限
 
-- サーバー停止後も使える常時ホスティング型サービスではなく、利用時に`python main.py`を起動するローカルWebアプリです。
-- 陰関数はSymPyが`y`について解ける円・楕円などに限られます。
-- 注釈の説明文位置は対象点から一定のオフセットで、ドラッグ配置には未対応です。
+- 数式入力は基本的な関数グラフ向けで、GeoGebraのCAS、幾何作図、スライダー、連立方程式機能はまだありません。
+- 陰関数の描画精度は画面解像度に応じた近似です。
+- PDF用紙サイズや余白はブラウザの印刷ダイアログで指定します。
+- Web公開時のアクセス制御や独自ドメインはGitHub Pagesなど公開先の設定に依存します。
 
-## テスト
+## チェック
+
+追加ライブラリなしで実行できます。
 
 ```bash
-python -m pytest -q
+node --check app.js
+python -m unittest discover -s tests -v
 ```
