@@ -10,3 +10,5 @@ dialog{width:min(470px,92vw);padding:24px 26px;font-size:16px;line-height:1.55}d
 /* 画面と同じSVG座標系をviewBoxで固定した印刷専用コピーを中央へ配置する */
 .print-graph-page{display:none}
 @media print{body>main{display:none!important}.print-graph-page{display:flex!important;width:100%!important;height:180mm!important;margin:0!important;padding:0!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;break-inside:avoid;page-break-inside:avoid}.print-graph-page svg{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;margin:auto!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#lineDialog{width:min(520px,92vw)}
+#lineList .object-item span{font-family:Consolas,"Yu Gothic UI",monospace;font-size:15px;color:#273142}

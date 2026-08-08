@@ -86,6 +86,19 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("openNoteEditor", script)
         self.assertIn("openNoteEditor(completed.index)", script)
 
+    def test_two_point_line_controls_are_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        for control in ("lineBtn", "lineDialog", "linePointA", "linePointB",
+                        "createLine", "lineList", "clearLines"):
+            self.assertIn(f'id="{control}"', html)
+        for feature in ("availablePoints", "lineEquation", "drawLines",
+                        "refreshLineList", "openLineDialog", "state.lines"):
+            self.assertIn(feature, script)
+        self.assertIn("グラフ${low+1} × グラフ${high+1}の交点", script)
+        self.assertIn("移動点 ${index+1}", script)
+        self.assertIn("drawLines(b)", script)
+
     def test_dialog_readability_styles_are_present(self):
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn("#intersectionDialog .form{gap:20px}", styles)
