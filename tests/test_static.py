@@ -213,9 +213,27 @@ class StaticAppTests(unittest.TestCase):
         script = (ROOT / "app.js").read_text(encoding="utf-8")
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn("'-($1**$2)'", script)
-        self.assertIn("exp(-x^2/2)/sqrt(2*pi)", (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("formatStandardNormal", script)
+        self.assertIn("1/sqrt(2*pi)*exp(-(x^2)/2)", script)
+        self.assertIn("1/sqrt(2*pi)*exp(-(x^2)/2)", (ROOT / "index.html").read_text(encoding="utf-8"))
         self.assertIn(".rail small{font-size:12px", styles)
         self.assertIn("font-weight:600", styles)
+
+    def test_configurable_coordinate_aspect_ratio(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn('id="aspectX"', html)
+        self.assertIn('id="aspectY"', html)
+        self.assertIn("座標1単位の表示比（X : Y）", html)
+        self.assertIn("1 : 1では円が正円", html)
+        self.assertNotIn('id="equal"', html)
+        self.assertIn("function yScale()", script)
+        self.assertIn("aspectY/state.settings.aspectX", script)
+        self.assertIn("y1:state.view.cy+r.height/(2*ys)", script)
+        self.assertIn("py/yScale()", script)
+        self.assertIn("niceStep(yScale())", script)
+        self.assertIn(".aspect-setting", styles)
 
     def test_dialog_readability_styles_are_present(self):
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
@@ -288,7 +306,7 @@ class StaticAppTests(unittest.TestCase):
             self.assertIn(graph_type, html)
         for example in ("2*x+3", "sin(x)", "log(x)", "sqrt(x)",
                         "1/(x^2+1)", "x=3", "x^2+y^2=25",
-                        "x^2/9+y^2/4=1", "exp(-x^2/2)/sqrt(2*pi)"):
+                        "x^2/9+y^2/4=1", "1/sqrt(2*pi)*exp(-(x^2)/2)"):
             self.assertIn(f'data-formula-example="{example}"', html)
         self.assertIn("button.dataset.formulaExample", script)
         example_handler = script.split("$$('[data-formula-example]')", 1)[1].split("$('#updateGraph')", 1)[0]

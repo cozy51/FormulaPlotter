@@ -28,3 +28,5 @@ dialog{width:min(470px,92vw);padding:24px 26px;font-size:16px;line-height:1.55}d
 .example-table th:nth-child(2){width:20%}.example-table th:nth-child(3){width:24%}.example-table th:nth-child(4){width:24%}.example-table th:nth-child(5){width:32%}
 /* 左ツールバーの名称を読み取りやすくする */
 .rail small{font-size:12px;font-weight:600;color:#5f6673;line-height:1.35;margin-top:6px}.rail button:hover small,.rail button.active small{color:var(--purple)}
+
+.aspect-setting{border:1px solid #d6d9e0;border-radius:8px;padding:12px;margin:0}.aspect-setting legend{padding:0 6px;font-size:15px;font-weight:600;color:#343a46}.aspect-setting .xy-fields{margin-top:2px}.aspect-setting small{display:block;margin-top:10px;color:#687181;font-size:13px;line-height:1.5}
