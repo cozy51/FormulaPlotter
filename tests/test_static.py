@@ -104,6 +104,20 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("pickMode.type==='line-point'", script)
         self.assertIn("line-picking", script)
 
+    def test_curve_tangent_controls_are_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        for control in ("tangentBtn", "tangentDialog", "tangentGraph",
+                        "tangentPoint", "pickTangentPoint", "createTangent",
+                        "tangentList", "clearTangents"):
+            self.assertIn(f'id="{control}"', html)
+        for feature in ("tangentAt", "tangentEquation", "resolveTangent",
+                        "drawTangents", "refreshTangentList", "openTangentDialog"):
+            self.assertIn(feature, script)
+        self.assertIn("pickMode.type==='tangent-point'", script)
+        self.assertIn("-fx/fy", script)
+        self.assertIn("drawTangents(b,errors)", script)
+
     def test_dialog_readability_styles_are_present(self):
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn("#intersectionDialog .form{gap:20px}", styles)
