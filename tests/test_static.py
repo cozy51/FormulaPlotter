@@ -22,7 +22,9 @@ class StaticAppTests(unittest.TestCase):
     def test_core_graph_features_are_present(self):
         script = (ROOT / "app.js").read_text(encoding="utf-8")
         for feature in ("drawFunction", "drawImplicit", "findIntersections",
-                        "drawIntersections", "localStorage", "exportGraph"):
+                        "findExplicitIntersections", "drawIntersections",
+                        "updateStatusDot", "openObjectDialog", "eventPosition",
+                        "localStorage", "exportGraph"):
             self.assertIn(feature, script)
 
     def test_intersection_controls_are_present(self):
@@ -31,6 +33,12 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn('id="intersectionA"', html)
         self.assertIn('id="intersectionB"', html)
         self.assertIn('id="showCoordinates"', html)
+
+    def test_point_and_annotation_management_controls_are_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for control in ("objectX", "objectY", "pickPosition", "createObject",
+                        "objectList", "clearObjects"):
+            self.assertIn(f'id="{control}"', html)
 
 
 if __name__ == "__main__":
