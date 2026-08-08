@@ -7,8 +7,17 @@ ROOT = Path(__file__).parents[1]
 
 class StaticAppTests(unittest.TestCase):
     def test_required_files_exist(self):
-        for name in ("index.html", "styles.css", "app.js", ".nojekyll"):
+        for name in ("index.html", "styles.css", "app.js", "VERSION", ".nojekyll"):
             self.assertTrue((ROOT / name).is_file(), name)
+
+    def test_version_is_visible_and_consistent(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+        self.assertRegex(version, r"^\d+\.\d+\.\d+$")
+        self.assertIn(f'id="appVersion">v{version}</span>', html)
+        self.assertIn(f"APP_VERSION='{version}'", script)
+        self.assertIn("`v${APP_VERSION}`", script)
 
     def test_page_links_local_assets(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -168,8 +177,14 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("data-edit-fill", script)
         self.assertIn("領域を更新", script)
         self.assertIn("state.fills[editFillIndex]=fill", script)
+        self.assertIn('value="xleft"', html)
+        self.assertIn('value="xright"', html)
         self.assertIn('value="xbetween"', html)
+        self.assertIn("x ＜ 関数1（左側）", html)
+        self.assertIn("関数1 ＜ x（右側）", html)
         self.assertIn("verticalValue", script)
+        self.assertIn("item.mode==='xleft'?b.x0", script)
+        self.assertIn("item.mode==='xright'?b.x1", script)
         self.assertIn("x=3", html)
         self.assertIn("left>=right", script)
         self.assertIn("el('rect'", script)
