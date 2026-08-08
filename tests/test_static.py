@@ -146,6 +146,23 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("contact:`接点", script)
         self.assertIn(".tangent-contact", styles)
 
+    def test_inequality_fill_controls_are_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        for control in ("fillBtn", "fillDialog", "fillMode", "fillGraph1",
+                        "fillGraph2", "fillColor", "fillOpacity", "createFill",
+                        "fillList", "clearFills"):
+            self.assertIn(f'id="{control}"', html)
+        for feature in ("fillSegments", "drawFills", "fillAttribute",
+                        "refreshFillList", "openFillDialog", "state.fills"):
+            self.assertIn(feature, script)
+        self.assertIn("y ≦ 関数1", html)
+        self.assertIn("関数1 ≦ y ≦ 関数2", html)
+        self.assertIn("class:'inequality-fill'", script)
+        self.assertIn("a<=c", script)
+        self.assertIn(".inequality-fill", styles)
+
     def test_dialog_readability_styles_are_present(self):
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn("#intersectionDialog .form{gap:20px}", styles)
