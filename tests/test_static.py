@@ -101,6 +101,12 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("height:180mm!important", styles)
         self.assertIn("$('#exportDialog').close()", script)
         self.assertIn("requestAnimationFrame", script)
+        self.assertIn("createPrintableGraph", script)
+        self.assertIn("preserveAspectRatio','xMidYMid meet", script)
+        self.assertIn("`0 0 ${width} ${height}`", script)
+        self.assertIn(".print-graph-page", styles)
+        self.assertIn("body>main{display:none!important}", styles)
+        self.assertIn("afterprint", script)
 
     def test_manual_graph_update_controls_are_present(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
