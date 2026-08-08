@@ -98,6 +98,11 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("グラフ${low+1} × グラフ${high+1}の交点", script)
         self.assertIn("移動点 ${index+1}", script)
         self.assertIn("drawLines(b)", script)
+        self.assertEqual(html.count('data-pick-line-point='), 2)
+        self.assertIn("nearestAvailablePoint", script)
+        self.assertIn("startLinePointPick", script)
+        self.assertIn("pickMode.type==='line-point'", script)
+        self.assertIn("line-picking", script)
 
     def test_dialog_readability_styles_are_present(self):
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
