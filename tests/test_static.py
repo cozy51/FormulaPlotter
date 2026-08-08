@@ -120,6 +120,21 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("mode==='common'", script)
         self.assertIn("drawTangents(b,errors)", script)
 
+    def test_line_and_tangent_formula_copy_is_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        for control in ("copyAllLines", "copyAllTangents"):
+            self.assertIn(f'id="{control}"', html)
+        for feature in ("excelFormulaTable", "copyFormulaRows", "lineFormulaRows",
+                        "tangentFormulaRows", "tangentAttribute",
+                        "data-copy-line", "data-copy-tangent"):
+            self.assertIn(feature, script)
+        self.assertIn("属性\\t数式", script)
+        self.assertIn("を通る直線", script)
+        self.assertIn("の共通接線", script)
+        self.assertIn(".formula-object", styles)
+
     def test_dialog_readability_styles_are_present(self):
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn("#intersectionDialog .form{gap:20px}", styles)
@@ -167,6 +182,10 @@ class StaticAppTests(unittest.TestCase):
                         "x^2/9+y^2/4=1"):
             self.assertIn(f'data-formula-example="{example}"', html)
         self.assertIn("button.dataset.formulaExample", script)
+        example_handler = script.split("$$('[data-formula-example]')", 1)[1].split("$('#updateGraph')", 1)[0]
+        self.assertIn("collect(true)", example_handler)
+        self.assertIn("clearGraphDirty()", example_handler)
+        self.assertIn("draw()", example_handler)
 
     def test_legend_uses_entered_labels_and_line_styles(self):
         script = (ROOT / "app.js").read_text(encoding="utf-8")

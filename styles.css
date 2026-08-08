@@ -13,3 +13,5 @@ dialog{width:min(470px,92vw);padding:24px 26px;font-size:16px;line-height:1.55}d
 #lineDialog,#tangentDialog{width:min(520px,92vw)}
 #lineList .object-item span,#tangentList .object-item span{font-family:Consolas,"Yu Gothic UI",monospace;font-size:15px;color:#273142}
 .line-point-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.line-point-picker select{min-width:0}.line-point-picker button{min-height:42px;border:1px solid #b9bec8;border-radius:6px;background:#f7f6ff;color:#5145c6;padding:8px 10px;white-space:nowrap}#linePickHelp{font-size:13px;margin-top:-10px}.graph.line-picking #plot{cursor:pointer}.graph.line-picking::after{content:'点をクリックして選択してください';position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#5145c6;color:#fff;padding:9px 16px;border-radius:20px;box-shadow:0 3px 12px #0003;pointer-events:none}
+
+.formula-object>span:first-child{display:grid;gap:4px;min-width:0}.formula-object small{display:block;font-family:Arial,"Yu Gothic UI",sans-serif;font-size:12px;line-height:1.35;color:#6b7280}.formula-object .item-actions{align-self:center}
