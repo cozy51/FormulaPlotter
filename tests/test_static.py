@@ -162,6 +162,18 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("class:'inequality-fill'", script)
         self.assertIn("a<=c", script)
         self.assertIn(".inequality-fill", styles)
+        self.assertIn("editFillIndex", script)
+        self.assertIn("startEditFill", script)
+        self.assertIn("resetFillEditor", script)
+        self.assertIn("data-edit-fill", script)
+        self.assertIn("領域を更新", script)
+        self.assertIn("state.fills[editFillIndex]=fill", script)
+        self.assertIn('value="xbetween"', html)
+        self.assertIn("verticalValue", script)
+        self.assertIn("x=3", html)
+        self.assertIn("left>=right", script)
+        self.assertIn("el('rect'", script)
+        self.assertIn("< x <", script)
 
     def test_dialog_readability_styles_are_present(self):
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
