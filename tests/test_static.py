@@ -231,6 +231,25 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("body>main{display:none!important}", styles)
         self.assertIn("afterprint", script)
 
+    def test_visibility_toggle_redraws_immediately(self):
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        handler = script.split("n.querySelector('.dot').onclick=", 1)[1].split("n.querySelector('.more').onclick", 1)[0]
+        self.assertIn("state.expressions[index].visible", handler)
+        self.assertIn("collect(false)", handler)
+        self.assertIn("draw()", handler)
+        self.assertNotIn("markGraphDirty", handler)
+        self.assertNotIn("collect(true)", handler)
+
+    def test_formula_deletion_redraws_immediately(self):
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        handler = script.split("n.querySelector('.remove').onclick=", 1)[1].split("$('#items').append", 1)[0]
+        self.assertIn("state.expressions.splice(index,1)", handler)
+        self.assertIn("collect(false)", handler)
+        self.assertIn("draw()", handler)
+        self.assertIn("clearGraphDirty()", handler)
+        self.assertNotIn("markGraphDirty", handler)
+        self.assertNotIn("collect(true)", handler)
+
     def test_manual_graph_update_controls_are_present(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
@@ -247,17 +266,21 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn('id="formulaHelp"', html)
         self.assertIn('id="formulaHelpDialog"', html)
         self.assertIn("<th>No.</th>", html)
-        self.assertEqual(html.count('class="example-number"'), 18)
+        self.assertIn("<th>表記</th>", html)
+        self.assertEqual(html.count('class="example-notation"'), 19)
+        self.assertIn("renderFormulaExamples", script)
+        self.assertEqual(html.count('class="example-number"'), 19)
         self.assertIn('>1</td><td>定数関数・水平線', html)
         self.assertIn('>18</td><td>円周率・自然対数の底', html)
+        self.assertIn('>19</td><td>正規分布（標準）', html)
         for graph_type in ("定数関数・水平線", "一次関数", "二次関数", "多項式",
                            "正弦関数", "余弦関数", "正接関数", "指数関数",
                            "対数関数", "平方根", "絶対値", "分数・有理関数",
-                           "垂直線", "円", "楕円", "一般の陰関数"):
+                           "垂直線", "円", "楕円", "一般の陰関数", "正規分布（標準）"):
             self.assertIn(graph_type, html)
         for example in ("2*x+3", "sin(x)", "log(x)", "sqrt(x)",
                         "1/(x^2+1)", "x=3", "x^2+y^2=25",
-                        "x^2/9+y^2/4=1"):
+                        "x^2/9+y^2/4=1", "exp(-x^2/2)/sqrt(2*pi)"):
             self.assertIn(f'data-formula-example="{example}"', html)
         self.assertIn("button.dataset.formulaExample", script)
         example_handler = script.split("$$('[data-formula-example]')", 1)[1].split("$('#updateGraph')", 1)[0]
