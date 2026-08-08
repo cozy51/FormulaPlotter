@@ -45,14 +45,15 @@ class StaticAppTests(unittest.TestCase):
                         "objectList", "clearObjects"):
             self.assertIn(f'id="{control}"', html)
 
-    def test_point_double_click_editor_is_present(self):
+    def test_point_click_editor_is_present(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         script = (ROOT / "app.js").read_text(encoding="utf-8")
         for control in ("editPointDialog", "editPointX", "editPointY",
                         "editPointLabel", "saveEditedPoint", "deleteEditedPoint"):
             self.assertIn(f'id="{control}"', html)
         self.assertIn("openPointEditor", script)
-        self.assertIn("'dblclick'", script)
+        self.assertIn("openPointEditor(completed.index)", script)
+        self.assertNotIn("'dblclick'", script)
 
 
 if __name__ == "__main__":
