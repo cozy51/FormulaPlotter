@@ -135,6 +135,17 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("の共通接線", script)
         self.assertIn(".formula-object", styles)
 
+    def test_tangent_contact_points_are_plotted_and_exported(self):
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn("contacts:[contact]", script)
+        self.assertIn("contacts:[p,q]", script)
+        self.assertIn("class:'tangent-contact'", script)
+        self.assertIn("接点${tangent.contacts.length", script)
+        self.assertIn("属性\\t数式\\t接点\\tX座標\\tY座標", script)
+        self.assertIn("contact:`接点", script)
+        self.assertIn(".tangent-contact", styles)
+
     def test_dialog_readability_styles_are_present(self):
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
         self.assertIn("#intersectionDialog .form{gap:20px}", styles)
