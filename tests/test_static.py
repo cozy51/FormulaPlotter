@@ -41,7 +41,7 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("refreshIntersectionList", script)
         self.assertIn("data-delete-intersection", script)
         self.assertIn("hiddenPoints", script)
-        self.assertIn("data-copy-x", script)
+        self.assertIn("data-copy-intersection", script)
         self.assertIn('id="copyAllIntersections"', html)
 
     def test_point_and_annotation_management_controls_are_present(self):
@@ -52,8 +52,12 @@ class StaticAppTests(unittest.TestCase):
 
     def test_excel_clipboard_format_is_tab_separated(self):
         script = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn("属性\\tX座標\\tY座標", script)
         self.assertIn("X座標\\tY座標", script)
         self.assertIn("displayedIntersections", script)
+        self.assertIn("pointAttribute", script)
+        self.assertIn("graphAttribute", script)
+        self.assertIn("の交点", script)
 
     def test_point_click_editor_is_present(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
