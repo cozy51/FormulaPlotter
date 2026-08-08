@@ -190,6 +190,19 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("el('rect'", script)
         self.assertIn("< x <", script)
 
+    def test_fill_intersection_and_visibility_controls_are_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        for control in ("fillRegion1", "fillRegion2", "createFillIntersection"):
+            self.assertIn(f'id="{control}"', html)
+        for feature in ("fillContains", "drawFillIntersection",
+                        "refreshFillIntersectionOptions", "data-toggle-fill",
+                        "mode:'intersection'", "item.visible===false"):
+            self.assertIn(feature, script)
+        self.assertIn("2つの領域の共通領域", html)
+        self.assertIn(".fill-visibility", styles)
+
     def test_pretty_formula_display_preserves_text_input(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         script = (ROOT / "app.js").read_text(encoding="utf-8")
