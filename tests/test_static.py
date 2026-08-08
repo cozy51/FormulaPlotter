@@ -108,14 +108,16 @@ class StaticAppTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         script = (ROOT / "app.js").read_text(encoding="utf-8")
         for control in ("tangentBtn", "tangentDialog", "tangentGraph",
-                        "tangentPoint", "pickTangentPoint", "createTangent",
+                        "tangentPoint", "tangentMode", "tangentGraph2", "pickTangentPoint", "createTangent",
                         "tangentList", "clearTangents"):
             self.assertIn(f'id="{control}"', html)
-        for feature in ("tangentAt", "tangentEquation", "resolveTangent",
-                        "drawTangents", "refreshTangentList", "openTangentDialog"):
+        for feature in ("tangentAt", "tangentEquation", "pointTangents", "commonTangents",
+                        "newtonSystem", "drawTangents", "refreshTangentList", "openTangentDialog"):
             self.assertIn(feature, script)
         self.assertIn("pickMode.type==='tangent-point'", script)
-        self.assertIn("-fx/fy", script)
+        self.assertIn("g.x*(source.x-x)+g.y*(source.y-y)", script)
+        self.assertIn("a.x*dx+a.y*dy", script)
+        self.assertIn("mode==='common'", script)
         self.assertIn("drawTangents(b,errors)", script)
 
     def test_dialog_readability_styles_are_present(self):
