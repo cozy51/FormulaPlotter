@@ -29,6 +29,7 @@ class StaticAppTests(unittest.TestCase):
                         "markGraphDirty", "clearGraphDirty", "MOVABLE_POINT_COLOR",
                         "FIXED_POINT_COLOR", "localStorage", "exportGraph"):
             self.assertIn(feature, script)
+        self.assertIn("printGraph", script)
 
     def test_intersection_controls_are_present(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -42,6 +43,9 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("data-delete-intersection", script)
         self.assertIn("hiddenPoints", script)
         self.assertIn("data-copy-intersection", script)
+        self.assertIn("data-toggle-coordinates", script)
+        self.assertIn("intersection-group", script)
+        self.assertIn("item.showCoordinates=toggle.checked", script)
         self.assertIn('id="copyAllIntersections"', html)
 
     def test_point_and_annotation_management_controls_are_present(self):
@@ -58,6 +62,9 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("pointAttribute", script)
         self.assertIn("graphAttribute", script)
         self.assertIn("の交点", script)
+        self.assertIn("low:Math.min(item.a,item.b)", script)
+        self.assertIn("high:Math.max(item.a,item.b)", script)
+        self.assertIn("rows.sort((left,right)=>left.low-right.low", script)
 
     def test_point_click_editor_is_present(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -84,6 +91,16 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn("#intersectionDialog .form{gap:20px}", styles)
         self.assertIn(".form label>select", styles)
         self.assertIn("font-size:16px", styles)
+        self.assertIn(".intersection-group-head", styles)
+
+    def test_pdf_prints_only_graph_in_a4_landscape(self):
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn("@page{size:A4 landscape", styles)
+        self.assertIn("dialog[open]{display:none!important}", styles)
+        self.assertIn("height:180mm!important", styles)
+        self.assertIn("$('#exportDialog').close()", script)
+        self.assertIn("requestAnimationFrame", script)
 
     def test_manual_graph_update_controls_are_present(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -94,6 +111,22 @@ class StaticAppTests(unittest.TestCase):
         self.assertIn(".expression.dirty", styles)
         self.assertIn(".update-panel.dirty", styles)
         self.assertIn("$('#updateGraph').onclick", script)
+
+    def test_formula_help_lists_supported_graph_examples(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn('id="formulaHelp"', html)
+        self.assertIn('id="formulaHelpDialog"', html)
+        for graph_type in ("定数関数・水平線", "一次関数", "二次関数", "多項式",
+                           "正弦関数", "余弦関数", "正接関数", "指数関数",
+                           "対数関数", "平方根", "絶対値", "分数・有理関数",
+                           "垂直線", "円", "楕円", "一般の陰関数"):
+            self.assertIn(graph_type, html)
+        for example in ("2*x+3", "sin(x)", "log(x)", "sqrt(x)",
+                        "1/(x^2+1)", "x=3", "x^2+y^2=25",
+                        "x^2/9+y^2/4=1"):
+            self.assertIn(f'data-formula-example="{example}"', html)
+        self.assertIn("button.dataset.formulaExample", script)
 
     def test_legend_uses_entered_labels_and_line_styles(self):
         script = (ROOT / "app.js").read_text(encoding="utf-8")
