@@ -1,0 +1,177 @@
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).parents[1]
+
+
+class StaticAppTests(unittest.TestCase):
+    def test_required_files_exist(self):
+        for name in ("index.html", "styles.css", "app.js", ".nojekyll"):
+            self.assertTrue((ROOT / name).is_file(), name)
+
+    def test_page_links_local_assets(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Formula Plotter", html)
+        self.assertNotIn("Formula Graph", html)
+        self.assertIn('href="styles.css"', html)
+        self.assertIn('src="app.js"', html)
+        self.assertNotIn('<script src="http', html)
+        self.assertNotIn('<link rel="stylesheet" href="http', html)
+
+    def test_core_graph_features_are_present(self):
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        for feature in ("drawFunction", "drawImplicit", "findIntersections",
+                        "findExplicitIntersections", "drawIntersections",
+                        "drawLegend", "updateStatusDot", "openObjectDialog", "eventPosition",
+                        "copyCoordinates", "copyCoordinateRows",
+                        "excelCoordinateTable", "displayCoordinate",
+                        "markGraphDirty", "clearGraphDirty", "MOVABLE_POINT_COLOR",
+                        "FIXED_POINT_COLOR", "localStorage", "exportGraph"):
+            self.assertIn(feature, script)
+        self.assertIn("printGraph", script)
+
+    def test_intersection_controls_are_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="intersectionBtn"', html)
+        self.assertIn('id="intersectionA"', html)
+        self.assertIn('id="intersectionB"', html)
+        self.assertIn('id="showCoordinates"', html)
+        self.assertIn('id="intersectionList"', html)
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn("refreshIntersectionList", script)
+        self.assertIn("data-delete-intersection", script)
+        self.assertIn("hiddenPoints", script)
+        self.assertIn("data-copy-intersection", script)
+        self.assertIn("data-toggle-coordinates", script)
+        self.assertIn("intersection-group", script)
+        self.assertIn("item.showCoordinates=toggle.checked", script)
+        self.assertIn('id="copyAllIntersections"', html)
+
+    def test_point_and_annotation_management_controls_are_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for control in ("objectX", "objectY", "pickPosition", "createObject",
+                        "objectList", "copyAllPoints", "clearObjects"):
+            self.assertIn(f'id="{control}"', html)
+
+    def test_excel_clipboard_format_is_tab_separated(self):
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn("属性\\tX座標\\tY座標", script)
+        self.assertIn("X座標\\tY座標", script)
+        self.assertIn("displayedIntersections", script)
+        self.assertIn("pointAttribute", script)
+        self.assertIn("graphAttribute", script)
+        self.assertIn("の交点", script)
+        self.assertIn("low:Math.min(item.a,item.b)", script)
+        self.assertIn("high:Math.max(item.a,item.b)", script)
+        self.assertIn("rows.sort((left,right)=>left.low-right.low", script)
+
+    def test_point_click_editor_is_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        for control in ("editPointDialog", "editPointX", "editPointY",
+                        "editPointLabel", "copyEditedPoint", "saveEditedPoint",
+                        "deleteEditedPoint"):
+            self.assertIn(f'id="{control}"', html)
+        self.assertIn("openPointEditor", script)
+        self.assertIn("openPointEditor(completed.index)", script)
+        self.assertNotIn("'dblclick'", script)
+
+    def test_annotation_click_editor_is_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        for control in ("editNoteDialog", "editNoteText", "editNoteX", "editNoteY",
+                        "saveEditedNote", "deleteEditedNote"):
+            self.assertIn(f'id="{control}"', html)
+        self.assertIn("openNoteEditor", script)
+        self.assertIn("openNoteEditor(completed.index)", script)
+
+    def test_two_point_line_controls_are_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        for control in ("lineBtn", "lineDialog", "linePointA", "linePointB",
+                        "createLine", "lineList", "clearLines"):
+            self.assertIn(f'id="{control}"', html)
+        for feature in ("availablePoints", "lineEquation", "drawLines",
+                        "refreshLineList", "openLineDialog", "state.lines"):
+            self.assertIn(feature, script)
+        self.assertIn("グラフ${low+1} × グラフ${high+1}の交点", script)
+        self.assertIn("移動点 ${index+1}", script)
+        self.assertIn("drawLines(b)", script)
+        self.assertEqual(html.count('data-pick-line-point='), 2)
+        self.assertIn("nearestAvailablePoint", script)
+        self.assertIn("startLinePointPick", script)
+        self.assertIn("pickMode.type==='line-point'", script)
+        self.assertIn("line-picking", script)
+
+    def test_curve_tangent_controls_are_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        for control in ("tangentBtn", "tangentDialog", "tangentGraph",
+                        "tangentPoint", "pickTangentPoint", "createTangent",
+                        "tangentList", "clearTangents"):
+            self.assertIn(f'id="{control}"', html)
+        for feature in ("tangentAt", "tangentEquation", "resolveTangent",
+                        "drawTangents", "refreshTangentList", "openTangentDialog"):
+            self.assertIn(feature, script)
+        self.assertIn("pickMode.type==='tangent-point'", script)
+        self.assertIn("-fx/fy", script)
+        self.assertIn("drawTangents(b,errors)", script)
+
+    def test_dialog_readability_styles_are_present(self):
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn("#intersectionDialog .form{gap:20px}", styles)
+        self.assertIn(".form label>select", styles)
+        self.assertIn("font-size:16px", styles)
+        self.assertIn(".intersection-group-head", styles)
+
+    def test_pdf_prints_only_graph_in_a4_landscape(self):
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn("@page{size:A4 landscape", styles)
+        self.assertIn("dialog[open]{display:none!important}", styles)
+        self.assertIn("height:180mm!important", styles)
+        self.assertIn("$('#exportDialog').close()", script)
+        self.assertIn("requestAnimationFrame", script)
+        self.assertIn("createPrintableGraph", script)
+        self.assertIn("preserveAspectRatio','xMidYMid meet", script)
+        self.assertIn("`0 0 ${width} ${height}`", script)
+        self.assertIn(".print-graph-page", styles)
+        self.assertIn("body>main{display:none!important}", styles)
+        self.assertIn("afterprint", script)
+
+    def test_manual_graph_update_controls_are_present(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn('id="updateGraph"', html)
+        self.assertIn('id="updateNotice"', html)
+        self.assertIn(".expression.dirty", styles)
+        self.assertIn(".update-panel.dirty", styles)
+        self.assertIn("$('#updateGraph').onclick", script)
+
+    def test_formula_help_lists_supported_graph_examples(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn('id="formulaHelp"', html)
+        self.assertIn('id="formulaHelpDialog"', html)
+        for graph_type in ("定数関数・水平線", "一次関数", "二次関数", "多項式",
+                           "正弦関数", "余弦関数", "正接関数", "指数関数",
+                           "対数関数", "平方根", "絶対値", "分数・有理関数",
+                           "垂直線", "円", "楕円", "一般の陰関数"):
+            self.assertIn(graph_type, html)
+        for example in ("2*x+3", "sin(x)", "log(x)", "sqrt(x)",
+                        "1/(x^2+1)", "x=3", "x^2+y^2=25",
+                        "x^2/9+y^2/4=1"):
+            self.assertIn(f'data-formula-example="{example}"', html)
+        self.assertIn("button.dataset.formulaExample", script)
+
+    def test_legend_uses_entered_labels_and_line_styles(self):
+        script = (ROOT / "app.js").read_text(encoding="utf-8")
+        self.assertIn("item.label?.trim()", script)
+        self.assertIn("'stroke-dasharray'", script)
+        self.assertIn("drawLegend(b)", script)
+
+
+if __name__ == "__main__":
+    unittest.main()
