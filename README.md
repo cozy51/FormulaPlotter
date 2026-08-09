@@ -97,6 +97,7 @@ GitHub PagesならDockerやサーバー契約なしで公開できます。
 ```text
 index.html           画面構造
 styles.css           GeoGebra風レイアウトと印刷・モバイル表示
+favicon.svg          ブラウザのタブに表示するアプリアイコン
 VERSION              現在のアプリバージョン
 app.js               数式処理、SVG描画、パン・ズーム、保存・出力
 .nojekyll             GitHub Pages向け設定

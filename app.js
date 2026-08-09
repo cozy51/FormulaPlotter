@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION='0.2.0';
+const APP_VERSION='0.2.1';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NS='http://www.w3.org/2000/svg';
 const colors=['#3367e8','#e04b55','#22a06b','#8d5bd6','#e28a21'];
 const MOVABLE_POINT_COLOR='#f59e0b',FIXED_POINT_COLOR='#6554d9';
