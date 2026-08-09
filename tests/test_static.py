@@ -6,8 +6,15 @@ ROOT = Path(__file__).parents[1]
 
 
 class StaticAppTests(unittest.TestCase):
+    def test_favicon_matches_the_app_brand(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        favicon = (ROOT / "favicon.svg").read_text(encoding="utf-8")
+        self.assertIn('<link rel="icon" href="favicon.svg" type="image/svg+xml">', html)
+        self.assertIn("#6554d9", favicon)
+        self.assertIn("ƒ", favicon)
+
     def test_required_files_exist(self):
-        for name in ("index.html", "styles.css", "app.js", "VERSION", ".nojekyll"):
+        for name in ("index.html", "styles.css", "app.js", "favicon.svg", "VERSION", ".nojekyll"):
             self.assertTrue((ROOT / name).is_file(), name)
 
     def test_version_is_visible_and_consistent(self):
